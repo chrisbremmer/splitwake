@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "jam-splitwake-c122b1ce",
+  "title": "Splitwake",
+  "platform": "gbc",
+  "status": "development",
+  "supportedHardware": [
+    "Game Boy Color",
+    "ModRetro Chromatic"
+  ],
+  "changelog": "CHANGELOG.md",
+  "documents": [
+    "README.md",
+    "TESTING.md",
+    "STATUS.md"
+  ],
+  "builds": [
+    {
+      "rom": "dist/development/jam-splitwake-c122b1ce-a.gbc",
+      "sha256": "c122b1ce4f9acaf7b7fa36bb50e60063c6f9254019bb15ee63a4f58269ceb26d",
+      "version": "0.1.0",
+      "channel": "development",
+      "tests": "Verified matching GBDK builds and controller replays in PyBoy and the Cabinet core."
+    }
+  ],
+  "genre": [
+    "Side-scrolling shooter"
+  ],
+  "description": "Leave twin guns behind, fly through enemy hulls, then recall the blades through a whole formation. A double kill can repair one heart per sector.",
+  "controls": [
+    "D-pad steers. Keep moving to boost upgraded guns.",
+    "Hold A to fire. Each boss unlocks the next gun.",
+    "Hold B to park guns and pass through hulls. Dodge pink shots.",
+    "Fly until the line turns blue. Release B to cut ships and shots.",
+    "Start launches, pauses for help or retries. Select toggles sound."
+  ],
+  "instructions": "Break every part of three orbital bosses and set a high score.",
+  "version": "0.1.0",
+  "screenshots": [
+    "cabinet/screenshots/01.png",
+    "cabinet/screenshots/02.png",
+    "cabinet/screenshots/03.png",
+    "cabinet/screenshots/04.png",
+    "cabinet/screenshots/05.png"
+  ],
+  "repository": "https://github.com/chrisbremmer/splitwake",
+  "tags": [
+    "Game jam"
+  ],
+  "cover": "cabinet/cover.png"
+}

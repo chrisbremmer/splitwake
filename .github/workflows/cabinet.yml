@@ -1,0 +1,41 @@
+name: Build and verify the game
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          path: game
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: chrisbremmer/the-cabinet
+          ref: 7c6f40196016805661e6d4ed44a84f6fb859e688
+          path: the-cabinet
+          persist-credentials: false
+      - name: Obtain pinned GBDK 4.5.0
+        run: |
+          set -eu
+          case "$(uname -m)" in
+            arm64) file=gbdk-macos-arm64.tar.gz; sha=289ee60e46c5a2785a21e35533f84a5131ed4a063b21b0dbdedc9a10af15bf78 ;;
+            x86_64) file=gbdk-macos.tar.gz; sha=1aa549d12032d8f6509d11923bb28b1a453098f42597feb378e9a42541f8fd89 ;;
+            *) exit 1 ;;
+          esac
+          curl -fsSL --retry 2 "https://github.com/gbdk-2020/gbdk-2020/releases/download/4.5.0/$file" -o toolchain.tar.gz
+          echo "$sha  toolchain.tar.gz" | shasum -a 256 --check
+          mkdir sdk
+          tar -xzf toolchain.tar.gz -C sdk --strip-components 1
+          test -x sdk/bin/lcc
+      - name: Reproduce the exact ROM and validate The Cabinet manifest
+        run: |
+          GBDK_HOME="$GITHUB_WORKSPACE/sdk" make -C game
+          swift run --package-path the-cabinet cabinet-validate --strict "$GITHUB_WORKSPACE/game"
